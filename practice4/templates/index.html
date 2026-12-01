@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История покупок · Instacart</title>
+  <style>
+    :root { font: 16px/1.5 system-ui, sans-serif; color: #172a26; background: #eef4f1; }
+    body { margin: 0; padding: 2rem 1rem; }
+    main { max-width: 52rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); background: white;
+      border: 1px solid #d6e4de; border-radius: 1rem; }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; }
+    form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: grid; gap: .25rem; }
+    input, button { font: inherit; border-radius: .5rem; padding: .5rem .75rem; }
+    input { border: 1px solid #758b83; max-width: 12rem; }
+    button { border: 1px solid #164d3f; color: white; background: #164d3f; cursor: pointer; }
+    :focus-visible { outline: 3px solid #2c8068; outline-offset: 3px; }
+    .note { padding: .65rem .85rem; background: #e7f2eb; border-radius: .5rem; }
+    .error { background: #fbe9e5; color: #76352a; }
+    .table { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .6rem .5rem; border-bottom: 1px solid #d6e4de; text-align: left; }
+    .count { text-align: right; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>История покупок</h1>
+    <form method="post" action="{{ url_for('history_page') }}">
+      <label for="user_id">ID клиента
+        <input id="user_id" name="user_id" inputmode="numeric" pattern="[0-9]{1,10}"
+               required placeholder="Например, 1" value="{{ user_id }}">
+      </label>
+      <button type="submit">Показать покупки</button>
+    </form>
+    {% if error %}<p role="alert" class="note error">{{ error }}</p>{% endif %}
+    {% if products %}
+    <section>
+      <h2>Частые покупки</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Товар</th><th scope="col">Категория</th>
+            <th scope="col">Отдел</th><th scope="col" class="count">Заказы</th></tr></thead>
+          <tbody>
+          {% for item in products %}
+            <tr><td>{{ item.product_name }}</td><td>{{ item.aisle }}</td>
+              <td>{{ item.department_rus or item.department }}</td>
+              <td class="count">{{ item.order_count }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+    {% if status %}<p role="status" class="note">{{ status }}</p>{% endif %}
+    {% if recommendation %}
+    <section><h2>Рекомендация GigaChat</h2><p class="note">{{ recommendation }}</p></section>
+    {% endif %}
+  </main>
+</body>
+</html>
