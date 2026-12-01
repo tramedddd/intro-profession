@@ -4,12 +4,7 @@ from gigachat import GigaChat
 from gigachat.models import Chat, Messages, MessagesRole
 
 
-def recommend(products, key, scope, ca_bundle):
-    product_lines = [
-        f"- {row['product_name']} — {row['department_rus'] or row['department']}: "
-        f"{row['order_count']} заказов"
-        for row in products
-    ]
+def recommend(products_text, key, scope, ca_bundle):
     system = (
         "Ты помощник покупателя. Ответь по-русски в 3–5 предложениях. "
         "Обращайся на «вы». Начни с подтверждённых наблюдений по списку покупок "
@@ -19,7 +14,7 @@ def recommend(products, key, scope, ca_bundle):
     chat = Chat(
         messages=[
             Messages(role=MessagesRole.SYSTEM, content=system),
-            Messages(role=MessagesRole.USER, content="Частые покупки:\n" + "\n".join(product_lines)),
+            Messages(role=MessagesRole.USER, content="Частые покупки:\n" + products_text),
         ],
         temperature=0.3,
         max_tokens=350,
