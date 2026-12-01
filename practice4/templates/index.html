@@ -30,7 +30,7 @@
     <form method="post" action="{{ url_for('history_page') }}">
       <label for="user_id">ID клиента
         <input id="user_id" name="user_id" inputmode="numeric" pattern="[0-9]{1,10}"
-               required placeholder="Например, 1" value="{{ user_id }}">
+               required value="{{ user_id }}">
       </label>
       <button type="submit">Показать покупки</button>
     </form>
