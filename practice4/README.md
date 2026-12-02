@@ -13,7 +13,7 @@ python app.py
 
 ## Amvera
 
-Загрузите содержимое `practice4` как корень проекта. Укажите `LOGINOM_URL` или, для режима SQLite, сохраните базу в постоянном хранилище и задайте `INSTACART_DB=/data/instacart_db.sqlite`. Добавьте ключ GigaChat в секреты проекта. Порт приложения — 8000, команда запуска указана в `amvera.yml`.
+Загрузите содержимое `practice4` как корень проекта. Для SQLite можно использовать компактную копию. Соберите её командой `python prepare_db.py instacart_db.sqlite instacart_compact.sqlite`, загрузите в постоянное хранилище и задайте `INSTACART_DB=/data/instacart_compact.sqlite`. Добавьте ключ GigaChat в секреты проекта. Порт приложения — 8000, команда запуска указана в `amvera.yml`.
 
 ## Loginom
 

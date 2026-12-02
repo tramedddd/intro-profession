@@ -4,6 +4,16 @@ from contextlib import contextmanager
 from pathlib import Path
 import sqlite3
 
+INSTACART_COMPACT_ID = 0x494E5354
+
+COMPACT_TOP_PRODUCTS = """
+    SELECT p.product_name, p.aisle, p.department, p.department_rus, h.order_count
+    FROM top_history AS h
+    JOIN products AS p ON p.product_id = h.product_id
+    WHERE h.user_id = ?
+    ORDER BY h.rank
+"""
+
 TOP_PRODUCTS = """
     SELECT p.product_name, p.aisle, p.department, p.department_rus,
            COUNT(*) AS order_count
@@ -28,11 +38,17 @@ def connection(path):
         database.close()
 
 
+def is_compact(database):
+    return database.execute("PRAGMA application_id").fetchone()[0] == INSTACART_COMPACT_ID
+
+
 def check_user(database, user_id):
-    return database.execute(
-        "SELECT 1 FROM orders WHERE user_id = ? LIMIT 1", (user_id,),
-    ).fetchone() is not None
+    sql = "SELECT 1 FROM users WHERE user_id = ?" if is_compact(database) else (
+        "SELECT 1 FROM orders WHERE user_id = ? LIMIT 1"
+    )
+    return database.execute(sql, (user_id,)).fetchone() is not None
 
 
 def top_products(database, user_id):
-    return [dict(row) for row in database.execute(TOP_PRODUCTS, (user_id,))]
+    sql = COMPACT_TOP_PRODUCTS if is_compact(database) else TOP_PRODUCTS
+    return [dict(row) for row in database.execute(sql, (user_id,))]
