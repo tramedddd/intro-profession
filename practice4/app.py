@@ -19,7 +19,8 @@ business_rules = import_module("business-rules")
 
 
 def create_app(config=None):
-    app = Flask(__name__)
+    template_dir = ROOT / "templates"
+    app = Flask(__name__, template_folder=str(template_dir if template_dir.is_dir() else ROOT))
     app.config.from_mapping(
         LOGINOM_URL=os.getenv("LOGINOM_URL", "").strip(),
         INSTACART_DB=os.getenv("INSTACART_DB", str(ROOT / "instacart_db.sqlite")),
