@@ -1,10 +1,10 @@
 """Generate a recommendation only when GigaChat credentials are configured."""
 
-from gigachat import GigaChat
-from gigachat.models import Chat, Messages, MessagesRole
-
-
 def recommend(products_text, key, scope, ca_bundle):
+    # Avoid loading the GigaChat client unless a recommendation is requested.
+    from gigachat import GigaChat
+    from gigachat.models import Chat, Messages, MessagesRole
+
     system = (
         "Ты помощник покупателя. Ответь по-русски в 3–5 предложениях. "
         "Обращайся на «вы». Начни с подтверждённых наблюдений по списку покупок "
